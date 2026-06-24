@@ -1,0 +1,181 @@
+<div class="operaciones-wrapper">
+  <div class="main-container">
+
+    <!-- Table Card -->
+    <div class="glass-card table-card">
+      <div class="card-header">
+        <div class="header-left">
+          <h2>Registro de Operaciones</h2>
+          <p class="subtitle">Historial de transacciones procesadas</p>
+        </div>
+
+        <div class="header-right">
+          <!-- Page Size selector -->
+          <div class="size-selector">
+            <label for="pageSize">Registros:</label>
+            <select id="pageSize" [ngModel]="size()" (ngModelChange)="changeSize($event)">
+              <option [value]="5">5</option>
+              <option [value]="10">10</option>
+              <option [value]="20">20</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading and Errors -->
+      @if (isLoading()) {
+      <div class="table-state-container">
+        <span class="spinner large"></span>
+        <p>Cargando operaciones...</p>
+      </div>
+      } @else {
+      <div class="table-responsive">
+        <table class="operaciones-table">
+          <thead>
+            <tr>
+              <th (click)="sortBy('id')" class="sortable">
+                ID
+                @if (sortField() === 'id') {
+                <span class="sort-icon">{{ sortDir() === 'asc' ? '▲' : '▼' }}</span>
+                }
+              </th>
+              <th (click)="sortBy('status')" class="sortable">
+                Estatus
+                @if (sortField() === 'status') {
+                <span class="sort-icon">{{ sortDir() === 'asc' ? '▲' : '▼' }}</span>
+                }
+              </th>
+              <th (click)="sortBy('referencia')" class="sortable">
+                Referencia
+                @if (sortField() === 'referencia') {
+                <span class="sort-icon">{{ sortDir() === 'asc' ? '▲' : '▼' }}</span>
+                }
+              </th>
+              <th (click)="sortBy('operacion')" class="sortable">
+                Operación
+                @if (sortField() === 'operacion') {
+                <span class="sort-icon">{{ sortDir() === 'asc' ? '▲' : '▼' }}</span>
+                }
+              </th>
+              <th class="text-center">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (op of operations(); track op.id) {
+            <tr [class.cancelled-row]="op.estatus === 'Cancelada'">
+              <td class="id-cell">#{{ op.id }}</td>
+              <td>
+                <span class="badge" [class.badge-success]="op.estatus === 'Aprobada'"
+                  [class.badge-danger]="op.estatus === 'Cancelada'">
+                  {{ op.estatus }}
+                </span>
+              </td>
+              <td class="mono-text">{{ op.referencia }}</td>
+              <td>{{ op.operacion }}</td>
+              <td class="text-center">
+                @if (op.estatus !== 'Cancelada') {
+                <button class="action-btn cancel-btn" (click)="selectForCancel(op)" title="Seleccionar para cancelar">
+                  Cancelar
+                </button>
+                } @else {
+                <span class="action-disabled">-</span>
+                }
+              </td>
+            </tr>
+            } @empty {
+            <tr>
+              <td colspan="5" class="empty-cell">No se encontraron operaciones registradas.</td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination Controls -->
+      <div class="pagination-container">
+        <div class="pagination-info">
+          Mostrando página {{ page() + 1 }} de {{ totalPages() || 1 }} ({{ totalElements() }} registros en total)
+        </div>
+        <div class="pagination-buttons">
+          <button class="pag-btn" [disabled]="page() === 0" (click)="changePage(page() - 1)">
+            Anterior
+          </button>
+          <button class="pag-btn" [disabled]="page() >= totalPages() - 1 || totalPages() === 0"
+            (click)="changePage(page() + 1)">
+            Siguiente
+          </button>
+        </div>
+      </div>
+      }
+    </div>
+
+    <!-- Cancel Transaction Form Card -->
+    <div class="glass-card cancel-card" id="cancel-section">
+      <div class="card-header">
+        <h2>Cancelar Transacción</h2>
+        <p class="subtitle">Ingrese el ID y la Referencia para anular una operación procesada</p>
+      </div>
+
+      <form (ngSubmit)="onCancelSubmit()" class="cancel-form">
+        <div class="form-row">
+          <div class="form-group col-6">
+            <label for="cancelId">ID de Transacción</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 20l4-16m2 16l4-16" />
+              </svg>
+              <input id="cancelId" type="number" name="cancelId" [ngModel]="cancelId()"
+                (ngModelChange)="cancelId.set($event)" placeholder="Ej. 101" required />
+            </div>
+          </div>
+
+          <div class="form-group col-6">
+            <label for="cancelReferencia">Referencia</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h.01M16 20h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <input id="cancelReferencia" type="text" name="cancelReferencia" [ngModel]="cancelReferencia()"
+                (ngModelChange)="cancelReferencia.set($event)" placeholder="Ej. 321045" required />
+            </div>
+          </div>
+        </div>
+
+        @if (cancelErrorMessage()) {
+        <div class="feedback-alert error">
+          <svg class="alert-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+          <span>{{ cancelErrorMessage() }}</span>
+        </div>
+        }
+
+        @if (cancelSuccessMessage()) {
+        <div class="feedback-alert success">
+          <svg class="alert-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>{{ cancelSuccessMessage() }}</span>
+        </div>
+        }
+
+        <button type="submit" class="submit-btn danger-btn" [disabled]="cancelIsLoading()">
+          @if (cancelIsLoading()) {
+          <span class="spinner"></span>
+          <span>Cancelando...</span>
+          } @else {
+          <span>Confirmar Cancelación </span>
+          }
+        </button>
+      </form>
+    </div>
+
+  </div>
+</div>

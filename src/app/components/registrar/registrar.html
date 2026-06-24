@@ -1,0 +1,91 @@
+<div class="registrar-wrapper">
+  <div class="glass-card">
+    <div class="card-header">
+      <h2>Registrar Operación</h2>
+      <p class="subtitle">Complete los siguientes datos para registrar una nueva transacción financiera</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" class="registrar-form">
+      <div class="form-row">
+        <div class="form-group col-6">
+          <label for="operacion">Operación</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+            </svg>
+            <input id="operacion" type="text" name="operacion" [ngModel]="operacion()"
+              (ngModelChange)="operacion.set($event)" placeholder="Ej. Transferencia, Depósito" required />
+          </div>
+        </div>
+
+        <div class="form-group col-6">
+          <label for="importe">Importe</label>
+          <div class="input-wrapper">
+            <span class="currency-prefix">$</span>
+            <input id="importe" type="number" name="importe" [ngModel]="importe()" (ngModelChange)="importe.set($event)"
+              placeholder="0.00" step="0.01" min="0" required />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="cliente">Cliente</label>
+        <div class="input-wrapper">
+          <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+          <input id="cliente" type="text" name="cliente" [ngModel]="cliente()" (ngModelChange)="cliente.set($event)"
+            placeholder="Nombre completo del cliente" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="secreto">Secreto</label>
+        <div class="input-wrapper">
+          <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <input id="secreto" type="password" name="secreto" [ngModel]="secreto()" (ngModelChange)="secreto.set($event)"
+            placeholder="Introduce la clave secreta de la operación" required />
+        </div>
+      </div>
+
+      @if (errorMessage()) {
+      <div class="feedback-alert error">
+        <svg class="alert-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+        <span>{{ errorMessage() }}</span>
+      </div>
+      }
+
+      @if (successMessage()) {
+      <div class="feedback-alert success">
+        <svg class="alert-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>{{ successMessage() }}</span>
+      </div>
+      }
+
+      <button type="submit" class="submit-btn" [disabled]="isLoading()">
+        @if (isLoading()) {
+        <span class="spinner"></span>
+        <span>Procesando...</span>
+        } @else {
+        <span>Enviar Operación</span>
+        }
+      </button>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,33 @@
+<header class="header">
+  <div class="header-container">
+    <div class="brand">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="logo">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span class="brand-name">Soiant Pay</span>
+    </div>
+
+    <nav class="nav-links">
+      <a routerLink="/registrar" routerLinkActive="active" class="nav-link">Registrar Operación</a>
+      <a routerLink="/operaciones" routerLinkActive="active" class="nav-link">Operaciones</a>
+    </nav>
+
+    <div class="user-actions">
+      <span class="username">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="user-icon">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+        </svg>
+        {{ authService.getUsername() }}
+      </span>
+      <button (click)="logout()" class="logout-btn" title="Cerrar Sesión">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+          class="logout-icon">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
